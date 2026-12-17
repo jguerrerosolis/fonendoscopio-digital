@@ -26,7 +26,7 @@ class MedicionTest {
     }
 
     @Test
-    @DisplayName("El constructor con parámetros asigna todos los campos y deja el id sin asignar")
+    @DisplayName("El constructor con parámetros asigna todos los campos menos el id")
     void constructor_ParametrosValidos_AsignaLosCampos() {
         // Arrange
         String paciente = "Ana";

@@ -61,7 +61,7 @@ class MedicionServiceTest {
     }
 
     @Test
-    @DisplayName("Comprueba que se obtiene la medición cuando el id existe")
+    @DisplayName("Comprueba que se obtiene la medición si el id existe")
     void getMedicion_IdExiste_DevuelveLaMedicion() {
         // Arrange
         Medicion medicion = new Medicion("Ana", "General", 72, 1.5, "Aceptable");
@@ -139,12 +139,12 @@ class MedicionServiceTest {
     }
 
     @Test
-    @DisplayName("Cuando se elimina una medición no existente se devuelve una excepción")
+    @DisplayName("Cuando se elimina una medición que no existe se devuelve una excepción")
     void deleteMedicion_IdNoExiste_DevuelveExcepcion() {
         // Arrange
         when(medicionRepository.findById(99L)).thenReturn(Optional.empty());
 
-        // Act + Assert
+        // Assert
         assertThrows(NoSuchElementException.class, () -> {
             medicionService.deleteMedicion(99L);
         });
